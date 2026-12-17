@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Billing - Pet Care ERP</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f1ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 650px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #6c4ab6;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #7b5cc7;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6848b0;
+        }
+
+        .cancel {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #6c4ab6;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💰 Edit Billing</h1>
+
+    <form method="POST">
+
+        <label>Invoice Number</label>
+        <input type="text"
+               name="invoice_number"
+               value="{{ bill.invoice_number }}"
+               required>
+
+        <label>Pet Name</label>
+        <input type="text"
+               name="pet_name"
+               value="{{ bill.pet_name }}"
+               required>
+
+        <label>Owner Name</label>
+        <input type="text"
+               name="owner_name"
+               value="{{ bill.owner_name }}">
+
+        <label>Service</label>
+        <input type="text"
+               name="service"
+               value="{{ bill.service }}">
+
+        <label>Amount</label>
+        <input type="number"
+               step="0.01"
+               name="amount"
+               value="{{ bill.amount }}">
+
+        <label>Payment Status</label>
+        <select name="payment_status">
+
+            <option value="Paid"
+                {% if bill.payment_status == "Paid" %}selected{% endif %}>
+                Paid
+            </option>
+
+            <option value="Pending"
+                {% if bill.payment_status == "Pending" %}selected{% endif %}>
+                Pending
+            </option>
+
+            <option value="Cancelled"
+                {% if bill.payment_status == "Cancelled" %}selected{% endif %}>
+                Cancelled
+            </option>
+
+        </select>
+
+        <label>Billing Date</label>
+        <input type="date"
+               name="billing_date"
+               value="{{ bill.billing_date }}">
+
+        <button type="submit">
+            💾 Update Bill
+        </button>
+
+    </form>
+
+    <a href="/billing" class="cancel">
+        ← Cancel
+    </a>
+
+</div>
+
+</body>
+</html>

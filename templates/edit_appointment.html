@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Appointment - Pet Care ERP</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f1ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 650px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #6c4ab6;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #7b5cc7;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6848b0;
+        }
+
+        .cancel {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #6c4ab6;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>✏️ Edit Appointment</h1>
+
+    <form method="POST">
+
+        <label>Pet Name</label>
+        <input type="text"
+               name="pet_name"
+               value="{{ appointment.pet_name }}"
+               required>
+
+        <label>Owner Name</label>
+        <input type="text"
+               name="owner_name"
+               value="{{ appointment.owner_name }}">
+
+        <label>Veterinarian</label>
+        <input type="text"
+               name="vet_name"
+               value="{{ appointment.vet_name }}">
+
+        <label>Appointment Date</label>
+        <input type="date"
+               name="appointment_date"
+               value="{{ appointment.appointment_date }}">
+
+        <label>Appointment Time</label>
+        <input type="time"
+               name="appointment_time"
+               value="{{ appointment.appointment_time }}">
+
+        <label>Status</label>
+        <select name="status">
+            <option value="Scheduled"
+                {% if appointment.status == "Scheduled" %}selected{% endif %}>
+                Scheduled
+            </option>
+
+            <option value="Completed"
+                {% if appointment.status == "Completed" %}selected{% endif %}>
+                Completed
+            </option>
+
+            <option value="Cancelled"
+                {% if appointment.status == "Cancelled" %}selected{% endif %}>
+                Cancelled
+            </option>
+        </select>
+
+        <label>Reason</label>
+        <textarea name="reason">{{ appointment.reason }}</textarea>
+
+        <button type="submit">
+            💾 Update Appointment
+        </button>
+
+    </form>
+
+    <a href="/appointments" class="cancel">
+        ← Cancel
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Medical Record - Pet Care ERP</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f1ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #6c4ab6;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #7b5cc7;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6848b0;
+        }
+
+        .cancel {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #6c4ab6;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📋 Edit Medical Record</h1>
+
+    <form method="POST">
+
+        <label>Pet Name</label>
+        <input type="text"
+               name="pet_name"
+               value="{{ record.pet_name }}"
+               required>
+
+        <label>Owner Name</label>
+        <input type="text"
+               name="owner_name"
+               value="{{ record.owner_name }}">
+
+        <label>Veterinarian</label>
+        <input type="text"
+               name="veterinarian"
+               value="{{ record.veterinarian }}">
+
+        <label>Visit Date</label>
+        <input type="date"
+               name="visit_date"
+               value="{{ record.visit_date }}"
+               required>
+
+        <label>Diagnosis</label>
+        <textarea name="diagnosis">{{ record.diagnosis }}</textarea>
+
+        <label>Treatment</label>
+        <textarea name="treatment">{{ record.treatment }}</textarea>
+
+        <label>Medicines</label>
+        <textarea name="medicines">{{ record.medicines }}</textarea>
+
+        <label>Notes</label>
+        <textarea name="notes">{{ record.notes }}</textarea>
+
+        <button type="submit">
+            💾 Update Medical Record
+        </button>
+
+    </form>
+
+    <a href="/medical_records" class="cancel">
+        ← Cancel
+    </a>
+
+</div>
+
+</body>
+</html>

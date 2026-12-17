@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Owner - Pet Care ERP</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f4fc;
+            color: #333;
+        }
+
+        .topbar {
+            background: white;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #6b5b95;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #6b5b95;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .container {
+            padding: 35px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .page-title {
+            font-size: 30px;
+            color: #4f426f;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .card-title {
+            font-size: 21px;
+            color: #51436f;
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 7px;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #8b79b6;
+        }
+
+        .full-width {
+            grid-column: 1 / 3;
+        }
+
+        .buttons {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .save-btn {
+            background: #6b5b95;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .cancel-btn {
+            text-decoration: none;
+            background: #eee;
+            color: #555;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        @media (max-width: 700px) {
+
+            .container {
+                padding: 20px;
+            }
+
+            .topbar {
+                padding: 0 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: 1;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="topbar">
+
+        <div class="logo">
+            🐾 Pet Care ERP
+        </div>
+
+        <a href="/owners" class="back-btn">
+            ← Pet Owners
+        </a>
+
+    </div>
+
+
+    <div class="container">
+
+        <h1 class="page-title">Edit Owner</h1>
+
+        <p class="page-subtitle">
+            Update the owner's information and save the changes.
+        </p>
+
+
+        <div class="card">
+
+            <h2 class="card-title">✏️ Edit Owner Details</h2>
+
+            <form method="POST">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>Owner Name</label>
+
+                        <input
+                            type="text"
+                            name="owner_name"
+                            value="{{ owner.owner_name }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Contact</label>
+
+                        <input
+                            type="text"
+                            name="contact"
+                            value="{{ owner.contact }}"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Email</label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            value="{{ owner.email }}"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label>Address</label>
+
+                        <textarea
+                            name="address"
+                            rows="3"
+                        >{{ owner.address }}</textarea>
+
+                    </div>
+
+                </div>
+
+
+                <div class="buttons">
+
+                    <button type="submit" class="save-btn">
+                        💾 Save Changes
+                    </button>
+
+                    <a href="/owners" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

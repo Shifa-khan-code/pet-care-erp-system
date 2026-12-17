@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PAWPAW PET CARE - Login</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eee5ff, #dcd0fa, #f2eaff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            width: 460px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 32px 45px 35px;
+            border-radius: 30px;
+            box-shadow: 0 15px 45px rgba(90, 65, 145, 0.20);
+            text-align: center;
+        }
+
+        .pet-artwork {
+            width: 230px;
+            height: 155px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 5px;
+        }
+
+        .logo {
+            color: #7655c3;
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            color: #766b91;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #3f3654;
+            font-size: 25px;
+            margin: 10px 0 22px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 7px;
+            color: #40394e;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 13px 48px 13px 15px;
+            border: 2px solid #ded4f4;
+            border-radius: 12px;
+            outline: none;
+            font-size: 15px;
+            background: #faf9ff;
+        }
+
+        .input-group select {
+            width: 100%;
+            padding: 13px 15px;
+            border: 2px solid #ded4f4;
+            border-radius: 12px;
+            outline: none;
+            font-size: 15px;
+            background: #faf9ff;
+            color: #40394e;
+            cursor: pointer;
+        }
+
+        .input-group select:focus {
+            border-color: #8a68d0;
+            box-shadow: 0 0 0 3px rgba(118, 85, 195, 0.10);
+        }
+
+        .input-group input:focus {
+            border-color: #8a68d0;
+            box-shadow: 0 0 0 3px rgba(118, 85, 195, 0.10);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #7655c3;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 3px;
+            transition: 0.2s ease;
+        }
+
+        .login-btn:hover {
+            background: #6544ad;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(118, 85, 195, 0.25);
+        }
+
+        .login-btn:hover {
+            background: #6544ad;
+        }
+
+        .account-link,
+        .forgot-link {
+            margin-top: 12px;
+            font-size: 14px;
+            transition: 0.2s ease;
+        }
+
+        .account-link a,
+        .forgot-link a {
+            color: #7655c3;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .account-link a:hover,
+        .forgot-link a:hover {
+            text-decoration: underline;
+        }
+
+        .message {
+            background: #ffe9e9;
+            color: #c0392b;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 48px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 17px;
+            padding: 5px;
+            opacity: 0.65;
+        }
+
+        .toggle-password:hover {
+            opacity: 1;
+        }
+
+        .remember-me {
+            text-align: left;
+            margin: 5px 0 18px;
+            font-size: 14px;
+            color: #6f6580;
+        }
+
+        .remember-me label {
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            accent-color: #7655c3;
+            margin-right: 7px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 520px) {
+
+            .login-container {
+                width: 90%;
+                padding: 25px 25px 30px;
+            }
+
+            .pet-artwork {
+                width: 200px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <img
+            src="{{ url_for('static', filename='images/pawpaw_pet_care_artwork.png') }}"
+            alt="PAWPAW Pet Care"
+            class="pet-artwork"
+        >
+
+        <div class="logo">
+            PAWPAW PET CARE
+        </div>
+
+        <div class="tagline">
+            Where Tails Wag and Hearts Purr 🐾
+        </div>
+
+        <h2>Login</h2>
+
+        {% if message %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+
+            <div class="input-group">
+
+                <label>Username</label>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <div class="password-box">
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        onclick="togglePassword()"
+                        aria-label="Show password"
+                    >
+                        👁️
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Login As</label>
+
+                <select name="role" required>
+                    <option value="">Select your role</option>
+                    <option value="Super Admin">Super Admin</option>
+                    <option value="Veterinarian">Veterinarian</option>
+                    <option value="Staff">Staff / Assistant</option>
+                    <option value="Customer">Customer / Pet Owner</option>
+                </select>
+
+            </div>
+
+            <div class="remember-me">
+                <label>
+                    <input type="checkbox" name="remember">
+                    Remember me
+                </label>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <div class="account-link">
+            <a href="/register">
+                🆕 Create New Account
+            </a>
+        </div>
+
+        <div class="forgot-link">
+            <a href="/forgot_password">
+                🔑 Forgot Password?
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+    function togglePassword() {
+        const password = document.getElementById("password");
+
+        if (password.type === "password") {
+            password.type = "text";
+        } else {
+            password.type = "password";
+        }
+    }
+    </script>
+
+</body>
+</html>
